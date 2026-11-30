@@ -38,16 +38,3 @@ def handle_phone(update: Update, context: CallbackContext) -> None:
 def handle_close(update: Update, context: CallbackContext) -> None:
     update.callback_query.answer("Yoqildi")
     update.callback_query.message.delete()
-
-
-def handle_buy(update: Update, context: CallbackContext) -> None:
-    data = update.callback_query.data
-    phone_id = data.split(":")[1]
-
-    phone = get_phones_by_id(int(phone_id))
-
-    create_order(update.callback_query.message.chat, phone)
-
-    update.callback_query.answer("Zakaz yubildi, tez orada admin aloqa chiqadi")
-    update.callback_query.message.delete()
-    update.callback_query.message.reply_text("zakazlaringizdan korishingiz mumkin")

@@ -11,6 +11,8 @@ def get_brand_keyboard(brands: list[str]) -> InlineKeyboardMarkup:
             [InlineKeyboardButton(text=brand, callback_data=f"brand:{brand}")]
         )
 
+    buttons.append([InlineKeyboardButton(text="Yopish", callback_data="close")])
+
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
 
@@ -24,6 +26,8 @@ def get_phones_keyboard(phones: list[dict]) -> InlineKeyboardMarkup:
                 )
             ]
         )
+
+    buttons.append([InlineKeyboardButton(text="Yopish", callback_data="close")])
 
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
