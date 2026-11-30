@@ -7,7 +7,7 @@ from telegram.ext import (
 )
 
 from .start import handle_start
-from .phones import handle_brand, handle_phone
+from .phones import handle_brand, handle_phone, handle_close, handle_buy
 
 
 def add_command_handlers(dispatcher: Dispatcher) -> None:
@@ -26,6 +26,12 @@ def add_callback_query_handlers(dispatcher: Dispatcher) -> None:
     )
     dispatcher.add_handler(
         handler=CallbackQueryHandler(callback=handle_phone, pattern="phone:")
+    )
+    dispatcher.add_handler(
+        handler=CallbackQueryHandler(callback=handle_close, pattern="close")
+    )
+    dispatcher.add_handler(
+        handler=CallbackQueryHandler(callback=handle_buy, pattern="buy:")
     )
 
 
