@@ -27,8 +27,10 @@ def handle_phone(update: Update, context: CallbackContext) -> None:
 
     phone = get_phones_by_id(int(phone_id))
 
+    currency = context.chat_data["settings"]["curr"]
+
     update.callback_query.message.reply_photo(
-        caption=format_phone(phone),
+        caption=format_phone(phone, currency),
         photo=phone["photo"],
         parse_mode=ParseMode.HTML,
         reply_markup=get_phone_keyboard(phone),
